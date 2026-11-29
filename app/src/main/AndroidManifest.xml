@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.crossdesk.artifact">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat">
+
+        <!-- 发现锚点：让 Tinkung 能扫描到这个 App -->
+        <receiver
+            android:name=".ArtifactDiscoveryReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.agt.tk.hwl.ARTIFACT_PROVIDER"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.agt.tk.hwl.artifact_authority"
+                android:value="com.crossdesk.artifact.provider" />
+        </receiver>
+
+        <!-- 工具提供者：Tinkung AI 通过这里调用 CrossDesk shell -->
+        <provider
+            android:name=".ArtifactProvider"
+            android:authorities="com.crossdesk.artifact.provider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.agt.tk.hwl.ARTIFACT_PROVIDER"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.agt.tk.hwl.artifact_authority"
+                android:value="com.crossdesk.artifact.provider" />
+        </provider>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
